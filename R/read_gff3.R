@@ -34,9 +34,12 @@ read_gff3 <- function(
     col_types = def_types("gff3"), keep_attr = FALSE, fix_augustus_cds = TRUE, is_gff2 = NULL) {
   # there seems to be an issue with 'na="."' in readr::read_tsv
   # https://github.com/tidyverse/readr/issues/1279
-  x <- readr::read_tsv(file,
-    col_names = col_names, col_types = col_types, na = ".",
-    comment = "#"
+  # GFF3 comments start at the beginning of a line. Using read_tsv's
+  # comment argument would also truncate feature attributes containing '#'.
+  lines <- readr::read_lines(file)
+  lines <- lines[!startsWith(lines, "#")]
+  x <- readr::read_tsv(I(paste(lines, collapse = "\n")),
+    col_names = col_names, col_types = col_types, na = "."
   )
 
   # ignore FASTA block - dirty fix because all seqs are read into x first and
