@@ -58,22 +58,23 @@
 #' g0 <- read_gff3(ex("eden-utr.gff"))
 #' gggenomes(genes = g0) +
 #'   # all features in the "genes" regardless of type
-#'   geom_feat(data = feats(genes)) +
-#'   annotate("text", label = "geom_feat", x = -15, y = .9) + xlim(-20, NA) +
+#'   geom_feat(aes(y = 0.8, yend = 0.8), data = feats(genes), position = "identity", alpha = 0.4) +
+#'   geom_feat_note(aes(y = 0.8, label = type), data = feats(genes), angle = -45, hjust = 0, vjust = 1, check_overlap = TRUE) +
+#'   annotate("text", label = "geom_feat", x = -200, y = 0.8, hjust = 1) +
 #'   # only features in the "genes" of geneish type (implicit `data=genes()`)
 #'   geom_gene() +
-#'   geom_gene_tag(aes(label = ifelse(is.na(type), "<NA>", type)), data = genes(.gene_types = NULL)) +
-#'   annotate("text", label = "geom_gene", x = -15, y = 1) +
+#'   geom_gene_tag(aes(label = type), check_overlap = TRUE) +
+#'   annotate("text", label = "geom_gene", x = -200, y = 1, hjust = 1) +
 #'   # control which types are returned from the track
-#'   geom_gene(aes(y = 1.1), data = genes(.gene_types = c("CDS", "misc_RNA"))) +
-#'   annotate("text", label = "gene_types", x = -15, y = 1.1) +
+#'   geom_gene(aes(y = 1.25), data = genes(.gene_types = "CDS")) +
+#'   annotate("text", label = "gene_types", x = -200, y = 1.25, hjust = 1) +
 #'   # control which types can have introns
 #'   geom_gene(
-#'     aes(y = 1.2, yend = 1.2),
-#'     data = genes(.gene_types = c("CDS", "misc_RNA")),
-#'     intron_types = "misc_RNA"
+#'     aes(y = 1.45),
+#'     intron_types = "CDS"
 #'   ) +
-#'   annotate("text", label = "intron_types", x = -15, y = 1.2)
+#'   annotate("text", label = "intron_types", x = -200, y = 1.45, hjust = 1) +
+#'   expand_limits(x = -1400)
 #'
 #' # spliced genes
 #' library(patchwork)
